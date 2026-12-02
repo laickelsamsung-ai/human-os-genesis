@@ -1,0 +1,15 @@
+/* Renaissance: visual layer, preserving application logic */
+:root{--bg:#edf2f8;--surface:#ffffff;--surface2:#e8eef7;--fg:#17243a;--muted:#52647d;--line:#cbd7e6;--accent:#345ca8;--bubble:#dce7fa;font-family:system-ui,-apple-system,sans-serif}
+:root[data-theme="dark"]{--bg:#080e1b;--surface:#131e30;--surface2:#1c2a40;--fg:#edf3ff;--muted:#a9bad3;--line:#30415b;--accent:#a6c4ff;--bubble:#263c60}
+body{background:radial-gradient(ellipse at 90% 0%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 55%),var(--bg);letter-spacing:.005em}
+header{background:transparent!important}header h1{font-weight:650;letter-spacing:.12em!important;font-size:19px!important}
+main .card,main .today-feature,main .bussola-study{border-radius:24px!important;border:1px solid var(--line);background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 94%,var(--accent)),var(--surface));box-shadow:0 8px 26px #07162b0d;padding:18px}
+main h2{font-weight:650;letter-spacing:-.045em;line-height:1.15}main h3{letter-spacing:-.025em}main p{line-height:1.55}
+.section-heading{padding:16px 18px!important;border-radius:22px;background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 13%,var(--surface)),transparent);margin-bottom:12px!important}
+#home .home-hero{background:radial-gradient(ellipse at 85% 12%,#7b9dff65,transparent 55%),linear-gradient(145deg,#172e4d,#101729 75%);border:1px solid #718cc66b;border-radius:28px;padding:24px!important;box-shadow:0 12px 30px #10274930}
+.home-hero h2{font-size:clamp(24px,6vw,34px)!important;font-weight:550}.home-star{opacity:.55}.home-overline{letter-spacing:.16em!important}
+#daily .card,#diary .card{border-left:3px solid #8da7db}#bussola .bussola-study{border-left:3px solid #9a8bdf}#vault .card{border-radius:24px!important}#piazza .piazza-photo{border-radius:20px;box-shadow:0 8px 22px #0002}
+.nav{background:color-mix(in srgb,var(--surface) 92%,transparent)!important;border-top:1px solid var(--line);backdrop-filter:blur(18px);box-shadow:0 -8px 30px #08152b12;padding:9px 5px!important}.nav button{border-radius:16px!important;min-height:44px}.nav button.active{background:color-mix(in srgb,var(--accent) 18%,var(--surface))!important;color:var(--accent)!important}.nav button svg{stroke-width:1.65}
+main button:not(.danger){border-radius:14px}main input:not([type=range]):not([type=checkbox]),main textarea,main select{border-radius:14px;border:1px solid var(--line)}
+#chat .presence-core{filter:saturate(1.15);border-radius:50%;box-shadow:0 0 12px var(--a-core),0 0 32px rgba(var(--a-rgb),.6)}
+@media(prefers-reduced-motion:no-preference){.alive-revealing #home .home-hero,.alive-revealing #home .today-feature,.alive-revealing .nav{animation:renaissanceReveal 1.5s both}.alive-revealing #home .today-feature{animation-delay:.35s}.alive-revealing .nav{animation-delay:.55s}@keyframes renaissanceReveal{from{opacity:0;transform:translateY(10px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}}

@@ -8,8 +8,8 @@ function open(){if(document.getElementById('encounter'))return;let data={};try{d
 function awaken(root,first){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(reduced){root?.remove();return}
- root?.remove();const layer=document.createElement('div');layer.id='aliveWake';layer.setAttribute('aria-hidden','true');layer.innerHTML='<div class="alive-orb"></div><div class="alive-flash"></div><div class="alive-caption">'+(first?'Da oggi, cresciamo insieme.':'Bentornato.')+'</div>';document.body.append(layer);
- const orb=layer.querySelector('.alive-orb'),duration=first?7600:2100,burst=first?3900:450;
+ root?.remove();const layer=document.createElement('div');layer.id='aliveWake';layer.setAttribute('aria-hidden','true');layer.innerHTML='<div class="alive-orb"></div><div class="alive-flash"></div><div class="alive-caption">'+(first?'Da oggi, cresciamo insieme.':(new Date().getHours()<12?'Un nuovo giorno, nuove possibilità.':new Date().getHours()<18?'Come sta andando il tuo viaggio?':'Bentornato nel tuo spazio.'))+'</div>';document.body.append(layer);
+ const orb=layer.querySelector('.alive-orb'),duration=first?8000:5000,burst=first?3900:2500;
  if(first){for(let i=0;i<85;i++){const p=document.createElement('i');p.className='alive-particle';layer.append(p);const a=i*2.39996,r=70+Math.random()*Math.min(innerWidth,innerHeight)*.55;p.animate([{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px)`,opacity:0},{opacity:.85,offset:.18},{transform:'translate(0,0) scale(.1)',opacity:0}],{duration:1800+Math.random()*1900,fill:'forwards',easing:'ease-in'})}}
  setTimeout(()=>{layer.classList.add('reveal');document.body.classList.add('alive-revealing');},burst);
  setTimeout(()=>{layer.remove();document.body.classList.remove('alive-revealing')},duration);
